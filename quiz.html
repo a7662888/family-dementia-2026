@@ -3,89 +3,190 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>失智照顧實戰｜家屬手機互動填答</title>
+<title>失智照顧實戰｜家屬手機互動問答集（24 題實證版）</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@700;900&display=swap">
 <style>
   :root{
-    --paper:#FFFFFF;--ink:#1E2833;--ink2:#3B4754;--muted:#5F6B77;--line:#E3E6E9;--bg:#F6F7F9;
+    --paper:#FFFFFF;--ink:#1E2833;--ink2:#3B4754;--muted:#525F6C;--line:#DCE1E6;--bg:#F6F7F9;
     --navy:#24476E;--navy-w:#E8EFF7;--sage:#3F7A55;--sage-w:#E9F3EC;
     --terra:#B5482F;--terra-w:#FBEDE8;--butter:#F3C84B;--butter-w:#FDF6DD;
+    --amber-dk:#9C6F04;
   }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:720px;margin:0 auto;padding:18px 16px 64px}
-  header{background:#FFFFFF;border-radius:20px;padding:22px 20px;border:2px solid var(--line);margin-bottom:16px}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:740px;margin:0 auto;padding:16px 14px 64px}
+
+  header{background:#FFFFFF;border-radius:20px;padding:20px 18px;border:2px solid var(--line);margin-bottom:14px}
   .badge{display:inline-block;background:var(--navy);color:#FFFFFF;font-size:14px;font-weight:900;padding:4px 12px;border-radius:999px;margin-bottom:8px}
-  h1{margin:0;font-family:"Noto Serif TC",serif;font-size:30px;line-height:1.25;color:var(--navy)}
-  .sub{margin:8px 0 0;font-size:17px;color:var(--ink2)}
-  .tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}
-  .tabs::-webkit-scrollbar{display:none}
-  .tab{flex:0 0 auto;padding:9px 15px;border-radius:999px;border:2px solid var(--line);background:#FFFFFF;font-size:16px;font-weight:800;color:var(--ink2);cursor:pointer}
-  .tab.on{background:var(--navy);border-color:var(--navy);color:#FFFFFF}
-  .tab.done{border-color:var(--sage);color:var(--sage)}
-  .tab.done.on{background:var(--sage);color:#FFFFFF}
-  .card{background:#FFFFFF;border-radius:20px;padding:22px 18px;border:2px solid var(--line);margin-bottom:16px}
-  .qtag{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--navy-w);color:var(--navy);font-size:15px;font-weight:900;margin-bottom:10px}
-  .qquote{margin:0 0 8px;font-family:"Noto Serif TC",serif;font-size:32px;line-height:1.2;font-weight:900;color:var(--terra)}
-  .qdesc{margin:0 0 16px;font-size:18px;color:var(--ink2)}
+  h1{margin:0;font-family:"Noto Serif TC",serif;font-size:28px;line-height:1.28;color:var(--navy)}
+  .sub{margin:8px 0 0;font-size:16px;color:var(--ink2)}
+
+  .progress-box{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--navy-w);border:1px solid #C9D8E8}
+  .progress-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:15px;font-weight:800;color:var(--navy);margin-bottom:8px}
+  .progress-track{height:10px;border-radius:999px;background:#D6E2EE;overflow:hidden}
+  .progress-fill{height:100%;background:var(--sage);border-radius:999px;transition:width .3s ease}
+
+  .cat-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .cat-btn{padding:9px 14px;border-radius:999px;border:2px solid var(--line);background:#FFFFFF;font-size:15px;font-weight:800;color:var(--ink2);cursor:pointer;font-family:inherit;line-height:1.3}
+  .cat-btn.on{background:var(--navy);border-color:var(--navy);color:#FFFFFF}
+  .cat-btn.review-btn{border-color:var(--terra);color:var(--terra);background:#FFFFFF}
+  .cat-btn.review-btn.on{background:var(--terra);color:#FFFFFF}
+
+  .pills{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}
+  .pills::-webkit-scrollbar{display:none}
+  .pill{flex:0 0 auto;min-width:56px;padding:7px 12px;border-radius:999px;border:2px solid var(--line);background:#FFFFFF;font-size:15px;font-weight:800;color:var(--ink2);cursor:pointer;font-family:inherit;text-align:center}
+  .pill.good{border-color:var(--sage);color:var(--sage);background:var(--sage-w)}
+  .pill.warn{border-color:#C69310;color:var(--amber-dk);background:var(--butter-w)}
+  .pill.on{background:var(--navy);border-color:var(--navy);color:#FFFFFF}
+  .pill.good.on{background:var(--sage);border-color:var(--sage);color:#FFFFFF}
+  .pill.warn.on{background:var(--terra);border-color:var(--terra);color:#FFFFFF}
+
+  .card{background:#FFFFFF;border-radius:20px;padding:20px 18px;border:2px solid var(--line);margin-bottom:16px}
+  .qmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+  .qtag{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--navy-w);color:var(--navy);font-size:14px;font-weight:900}
+  .qtype{display:inline-block;padding:4px 10px;border-radius:999px;background:#EEF1F4;color:var(--ink2);font-size:14px;font-weight:800}
+  .qquote{margin:0 0 8px;font-family:"Noto Serif TC",serif;font-size:26px;line-height:1.3;font-weight:900;color:var(--terra);word-break:break-word}
+  .qdesc{margin:0 0 16px;font-size:17px;color:var(--ink2)}
+
   .opts{display:flex;flex-direction:column;gap:12px}
-  .opt{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;width:100%;text-align:left;
+  .opt{display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:start;width:100%;text-align:left;
     padding:14px 14px;border-radius:16px;border:2px solid var(--line);background:#FFFFFF;cursor:pointer;font:inherit;color:inherit}
-  .opt .ltr{width:40px;height:40px;border-radius:50%;background:var(--navy);color:#FFFFFF;font-size:20px;font-weight:900;
-    display:flex;align-items:center;justify-content:center}
-  .opt .say{display:block;font-size:18px;font-weight:800;line-height:1.45}
-  .opt .v{display:none;margin-top:6px;padding:3px 10px;border-radius:999px;font-size:14px;font-weight:900;width:fit-content}
-  .opt .fb{display:none;margin-top:6px;font-size:16px;line-height:1.45;color:var(--ink)}
-  .opt .pbar{display:none;margin-top:8px;font-size:13px;color:var(--muted)}
+  .opt:hover{border-color:#9FB3C8}
+  .opt .ltr{width:40px;height:40px;border-radius:50%;background:var(--navy);color:#FFFFFF;font-size:18px;font-weight:900;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .opt .say{display:block;font-size:17px;font-weight:800;line-height:1.45;word-break:break-word}
+  .opt .v{display:none;margin-top:8px;padding:3px 10px;border-radius:999px;font-size:14px;font-weight:900;width:fit-content}
+  .opt .fb{display:none;margin-top:6px;font-size:16px;line-height:1.5;color:var(--ink)}
+  .opt .pbar{display:none;margin-top:8px;font-size:14px;color:var(--muted)}
   .opt .pbar i{display:block;height:8px;border-radius:999px;background:var(--navy);margin-top:3px;transition:width .3s ease}
-  .opt.picked .v,.opt.picked .fb,.opt.has-poll .pbar{display:block}
-  .opt.good.picked{border-color:var(--sage);background:var(--sage-w)}
-  .opt.good.picked .ltr,.opt.good.picked .v{background:var(--sage);color:#FFFFFF}
-  .opt.bad.picked{border-color:var(--terra);background:var(--terra-w)}
-  .opt.bad.picked .ltr,.opt.bad.picked .v{background:var(--terra);color:#FFFFFF}
-  .opt.mid.picked{border-color:var(--butter);background:var(--butter-w)}
-  .opt.mid.picked .ltr{background:#C69310;color:#FFFFFF}
-  .opt.mid.picked .v{background:var(--butter);color:var(--ink)}
-  .navrow{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
-  .btn{padding:11px 18px;border-radius:999px;border:2px solid var(--navy);background:#FFFFFF;color:var(--navy);font-size:17px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+
+  .opt.picked .v,.opt.picked .fb,.opt.show-all .v,.opt.show-all .fb,.opt.has-poll .pbar{display:block}
+  .opt.good.picked,.opt.good.show-all{border-color:var(--sage);background:var(--sage-w)}
+  .opt.good.picked .ltr,.opt.good.picked .v,.opt.good.show-all .ltr,.opt.good.show-all .v{background:var(--sage);color:#FFFFFF}
+  .opt.bad.picked,.opt.bad.show-all{border-color:var(--terra);background:var(--terra-w)}
+  .opt.bad.picked .ltr,.opt.bad.picked .v,.opt.bad.show-all .ltr,.opt.bad.show-all .v{background:var(--terra);color:#FFFFFF}
+  .opt.mid.picked,.opt.mid.show-all{border-color:var(--butter);background:var(--butter-w)}
+  .opt.mid.picked .ltr,.opt.mid.show-all .ltr{background:#C69310;color:#FFFFFF}
+  .opt.mid.picked .v,.opt.mid.show-all .v{background:var(--butter);color:var(--ink)}
+
+  .reveal-row{margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .btn-sm{padding:8px 14px;border-radius:999px;border:2px solid var(--navy);background:#FFFFFF;color:var(--navy);font-size:15px;font-weight:800;cursor:pointer;font-family:inherit}
+  .btn-sm.on{background:var(--navy-w)}
+
+  .tip-box{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--sage-w);border:1px solid #B7D6C2;font-size:16px;color:var(--ink)}
+  .tip-box strong{color:#265638}
+  .src-box{margin-top:10px;padding:12px 14px;border-radius:14px;background:#F2F5F8;border:1px solid var(--line);font-size:14px;color:var(--ink2);line-height:1.55}
+  .src-box strong{color:var(--navy)}
+  .src-link{display:inline-block;margin-top:4px;color:var(--navy);font-weight:800;text-decoration:underline;cursor:pointer;background:none;border:none;padding:0;font-size:14px;font-family:inherit}
+
+  .navrow{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:16px}
+  .btn{padding:11px 18px;border-radius:999px;border:2px solid var(--navy);background:#FFFFFF;color:var(--navy);font-size:16px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;font-family:inherit}
   .btn.pri{background:var(--navy);color:#FFFFFF}
   .btn.sage{background:var(--sage);border-color:var(--sage);color:#FFFFFF}
-  .summary{background:var(--butter-w);border:2px solid var(--butter);border-radius:18px;padding:18px;margin-top:12px}
-  .summary h3{margin:0 0 8px;font-family:"Noto Serif TC",serif;font-size:24px;color:var(--navy)}
+  .btn:disabled{opacity:.42;cursor:not-allowed}
+
+  .summary{background:var(--butter-w);border:2px solid var(--butter);border-radius:18px;padding:18px;margin-top:16px}
+  .summary h3{margin:0 0 8px;font-family:"Noto Serif TC",serif;font-size:22px;color:var(--navy)}
+  .summary p{margin:0;font-size:16px}
+
+  .empty-box{padding:20px;border-radius:16px;background:var(--sage-w);border:2px solid var(--sage);text-align:center}
+  .empty-box p{margin:0 0 12px;font-size:17px;font-weight:700;color:var(--ink)}
+
   .chklist{display:flex;flex-direction:column;gap:10px;margin-top:12px}
   .chk{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:#FFFFFF;font-size:17px;cursor:pointer}
-  .chk input{width:22px;height:22px;margin-top:2px;accent-color:var(--terra);flex:0 0 auto}
+  .chk input{width:22px;height:22px;margin-top:3px;accent-color:var(--terra);flex:0 0 auto}
   .chk.on{border-color:var(--terra);background:var(--terra-w)}
-  .alertbox{margin-top:14px;padding:14px 16px;border-radius:14px;font-size:17px;font-weight:700;background:var(--navy-w);color:var(--navy)}
+  .alertbox{margin-top:14px;padding:14px 16px;border-radius:14px;font-size:16px;font-weight:700;background:var(--navy-w);color:var(--navy)}
   .alertbox.red{background:var(--terra);color:#FFFFFF}
+
+  .refs-card details{width:100%}
+  .refs-card summary{list-style:none;cursor:pointer;font-family:"Noto Serif TC",serif;font-size:21px;font-weight:900;color:var(--navy);display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .refs-card summary::-webkit-details-marker{display:none}
+  .refs-card summary::after{content:"＋ 展開";font-family:"Noto Sans TC",sans-serif;font-size:14px;font-weight:800;padding:4px 12px;border-radius:999px;background:var(--navy-w);color:var(--navy);flex-shrink:0}
+  .refs-card details[open] summary::after{content:"－ 收合"}
+  .ref-group{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+  .ref-group h3{margin:0 0 8px;font-size:17px;color:var(--navy)}
+  .ref-list{margin:0;padding-left:20px;font-size:14px;color:var(--ink2);line-height:1.65}
+  .ref-list li{margin-bottom:6px;word-break:break-word}
+
   .footcard{background:#FFFFFF;border-radius:18px;padding:18px;border:2px solid var(--line);font-size:16px;color:var(--ink2)}
   .footcard strong{color:var(--navy)}
+
+  @media (min-width:600px){
+    .wrap{padding:22px 18px 72px}
+    h1{font-size:30px}
+    .qquote{font-size:30px}
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <span class="badge">認識失智症｜家屬照顧者講座</span>
-    <h1>照顧實戰：手機互動填答</h1>
-    <p class="sub">先選一句你最直覺的回應，立刻看解析與照顧小提醒（完全匿名，不蒐集個人資料）。</p>
+    <span class="badge">認識失智症｜家屬照顧者互動問答集</span>
+    <h1>失智照顧實戰：24 題實證手機問答</h1>
+    <p class="sub">先選一個你最直覺的判斷或做法，立刻看專業解析、照顧小提醒與實證出處（完全匿名，不蒐集個人資料）。</p>
+    <div class="progress-box" id="progress-box">
+      <div class="progress-top">
+        <span id="prog-text">作答進度：0 / 24 題</span>
+        <span id="score-text">過關／答對：0 題</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+    </div>
   </header>
 
-  <div class="tabs" id="tabs"></div>
+  <nav class="cat-bar" id="cat-bar" aria-label="問答主題分類"></nav>
+  <div class="pills" id="tabs" aria-label="題號導覽"></div>
   <main id="qbox"></main>
 
   <section class="card" id="selfcheck">
-    <span class="qtag">照顧者紅燈自我檢測</span>
-    <h2 style="margin:0 0 6px;font-size:24px;font-family:'Noto Serif TC',serif">這兩週，你有沒有出現以下狀況？</h2>
-    <p style="margin:0;font-size:16px;color:var(--ink2)">照顧者不是鐵打的。勾選符合的項目，看看給自己的提醒：</p>
+    <span class="qtag">照顧者紅燈自我檢測（給自己的提醒）</span>
+    <h2 style="margin:0 0 6px;font-size:23px;font-family:'Noto Serif TC',serif;color:var(--navy)">這兩週，你有沒有出現以下狀況？</h2>
+    <p style="margin:0;font-size:16px;color:var(--ink2)">給自己的提醒，不是診斷。勾選符合的項目，兩題以上請找人幫忙：</p>
     <div class="chklist" id="chklist">
-      <label class="chk"><input type="checkbox"><span>常常睡不好，或半夜一直驚醒</span></label>
-      <label class="chk"><input type="checkbox"><span>容易對長輩或家人發脾氣，事後又很自責</span></label>
-      <label class="chk"><input type="checkbox"><span>覺得沒有人可以幫自己，什麼事都要自己扛</span></label>
-      <label class="chk"><input type="checkbox"><span>很久沒有屬於自己的時間、沒出門走走</span></label>
+      <label class="chk"><input type="checkbox"><span>常常睡不好，或半夜被叫醒好幾次</span></label>
+      <label class="chk"><input type="checkbox"><span>常想哭，或容易對長輩／家人發脾氣，事後又自責</span></label>
+      <label class="chk"><input type="checkbox"><span>連續好幾天，沒有一個小時屬於自己的時間</span></label>
+      <label class="chk"><input type="checkbox"><span>自己身體不舒服，一直沒空去看醫生</span></label>
+      <label class="chk"><input type="checkbox"><span>曾經覺得「我撐不下去了」</span></label>
     </div>
-    <div class="alertbox" id="chkmsg">勾選上方項目，看看我們為您準備的資源建議。</div>
+    <div class="alertbox" id="chkmsg">勾選上方項目，看看我們為您準備的資源建議（長照第 2–6 級每年有 32,340 元喘息服務額度）。</div>
+  </section>
+
+  <section class="card refs-card" id="refs-section">
+    <details id="refs-details">
+      <summary>📖 本問答集專業與官方參考來源一覽</summary>
+      <div class="ref-group">
+        <h3>一、臨床實證與國際學術文獻（PubMed PMID）</h3>
+        <ul class="ref-list">
+          <li><strong>DICE 行為與心理症狀處置架構</strong>：Kales HC, Gitlin LN, Lyketsos CG. Management of neuropsychiatric symptoms of dementia in clinical settings: recommendations from a multidisciplinary expert panel. <em>J Am Geriatr Soc</em> 2014;62:762–769（PMID 24635665）；Kales HC, et al. <em>BMJ</em> 2015;350:h369（PMID 25731881）。</li>
+          <li><strong>台灣 2026 失智症激動藥物與非藥物共識</strong>：Cheng CM, et al. Pharmacological management of agitation in dementia: an evidence-based review with expert consensus. <em>J Chin Med Assoc</em> 2026;89:187–197（PMID 41527161）。</li>
+          <li><strong>以人為中心沐浴照顧試驗（減少攻擊 53%／60%）</strong>：Sloane PD, et al. Effect of person-centered showering and the towel bath on bathing-associated aggression. <em>J Am Geriatr Soc</em> 2004;52:1795–1804（PMID 15507054）。</li>
+          <li><strong>路易氏體失智（DLB）診斷與抗精神病藥敏感性共識</strong>：McKeith IG, et al. Diagnosis and management of dementia with Lewy bodies. <em>Neurology</em> 2017（PMID 28592453）。</li>
+          <li><strong>失智症預防與 14 個可改變危險因子（合計約 45%）</strong>：Livingston G, et al. Dementia prevention, intervention, and care: 2024 report of the Lancet standing Commission. <em>The Lancet</em> 2024;404:572–628, Table 1（PMID 39096926）。</li>
+          <li><strong>抗類澱粉新藥臨床試驗（樂意保／欣智樂）</strong>：van Dyck CH, et al. <em>N Engl J Med</em> 2023;388:9–21（PMID 36449413）；Sims JR, et al. <em>JAMA</em> 2023;330:512–527（PMID 37459141）。台灣 2026 年 10 月健保目前未給付。</li>
+          <li><strong>照顧者支持實證方案（REACH II / START）</strong>：Belle SH, et al. <em>Ann Intern Med</em> 2006;145:727–738（PMID 17116917）；Livingston G, et al. <em>BMJ</em> 2013;347:f6276（PMID 24162942）。</li>
+        </ul>
+      </div>
+      <div class="ref-group">
+        <h3>二、台灣官方政策、法規與專業學會指引</h3>
+        <ul class="ref-list">
+          <li><strong>社團法人台灣失智症協會（TADA）</strong>：〈認識失智症・早期症狀與十大警訊〉（2025/11 更新）、〈失智症的病程〉、〈失智症有幾類〉、《失智症與安全駕駛決策輔助手冊（DDDA）》（www.tada2002.org.tw）。</li>
+          <li><strong>衛生福利部政策與長照法規</strong>：《失智症防治照護政策綱領暨行動方案 3.0（2026–2035）》頁 19–20（失蹤協尋統計與防走失措施）；《長期照顧服務申請及給付辦法》附表二、附表五與 2025/6/19 修正公告；行政院長期照顧推動小組第 26 次委員會議資料（2026/10/5）。</li>
+          <li><strong>法務部與民法規定</strong>：民法親屬編第四章第三節（意定監護，民法第 1113 條之 2，2019/6/19 公布）、輔助宣告／監護宣告聲請與法務部意定監護契約參考範本。</li>
+          <li><strong>醫學中心專業衛教指引</strong>：臺北榮民總醫院〈失智症飲食與吞嚥衛教〉；臺大醫院〈失智症駕駛與居家安全衛教〉；乙醯膽鹼酶抑制劑與 memantine 台灣核准仿單劑型資訊。</li>
+        </ul>
+      </div>
+      <div class="ref-group">
+        <h3>三、國際臨床指引</h3>
+        <ul class="ref-list">
+          <li><strong>美國阿茲海默症協會（Alzheimer's Association, alz.org）</strong>：Hallucinations / Delusions、Wandering、Dementia and Driving 照顧者處置指引。</li>
+          <li><strong>英國 NICE NG97 與美國國家高齡研究院（NIA）</strong>：Dementia assessment, management and support（NICE NG97）；Delirium vs. Dementia 急性混亂急症辨識指引。</li>
+        </ul>
+      </div>
+    </details>
   </section>
 
   <footer class="footcard">
@@ -101,72 +202,356 @@
 
 <script>
 (() => {
+  const CATS = [
+    { id: 'bpsd', label: '照顧實戰' },
+    { id: 'signs', label: '老化 vs 警訊' },
+    { id: 'myths', label: '迷思與用藥' },
+    { id: 'ltc', label: '長照與權益' },
+    { id: 'all', label: '全部 24 題' }
+  ];
+
   const QS = [
+    // === 模組一：照顧實戰情境（Q1–Q10）===
     {
-      id: 1, tag: '情境 ①　晚上七點', quote: '「我的錢被偷了！」',
+      id: 1, cat: 'bpsd', tag: '照顧實戰 ①　晚上七點', qtype: '情境三選一',
+      quote: '「我的錢被偷了！」',
       desc: '晚上七點，女兒一進門，阿嬤就站在床邊大喊。如果是你，第一句會說什麼？',
       opts: [
         { k: 'A', cls: 'bad', v: '不及格', say: '「誰會偷你的錢？一定是你自己藏起來了啦！」', fb: '她記不得自己藏過，只聽到「你在說我亂講」，越講越氣。' },
         { k: 'B', cls: 'good', v: '過關', say: '「錢不見一定很急，我陪你一起找。」', fb: '先接住著急的心情，再一起找；找到時說「在這裡耶」，不追究是誰放的。' },
         { k: 'C', cls: 'mid', v: '半對', say: '「好啦好啦，我再給你一千塊。」', fb: '能暫時安撫，但敷衍的語氣會讓她更不安；平時可準備「備份錢包」。' }
-      ]
+      ],
+      tip: '記下長輩常藏東西的地方（米缸、枕頭套、鞋盒），準備放少量現金的「備份錢包」，存摺印章交由家屬保管；被指控的家人可先暫離、換人陪找。若懷疑固定化甚至攻擊、不吃睡，提早回診評估。',
+      src: 'DICE 處置原則（Kales HC, et al. J Am Geriatr Soc 2014;62:762–769, PMID 24635665）；台灣 2026 失智激動共識（Cheng CM, et al. J Chin Med Assoc 2026, PMID 41527161）。'
     },
     {
-      id: 2, tag: '情境 ②　傍晚五點', quote: '「我要回家！」',
+      id: 2, cat: 'bpsd', tag: '照顧實戰 ②　傍晚五點', qtype: '情境三選一',
+      quote: '「我要回家！」',
       desc: '傍晚五點，阿嬤拎著小包袱站在門口。可是這裡，就是她住了四十年的家。',
       opts: [
         { k: 'A', cls: 'bad', v: '不及格', say: '「這裡就是你家啊！你看清楚！」', fb: '越講越慌，她覺得被困在陌生的地方，更想走。' },
         { k: 'B', cls: 'good', v: '過關', say: '「你想家了。跟我說說，你家長什麼樣子？」', fb: '先接住想家的心情，聊著聊著常常就忘了要走；下午三點後全屋開亮燈。' },
         { k: 'C', cls: 'mid', v: '半對', say: '「好，我們先吃飯，吃完再說。」', fb: '轉移注意力常常有效，搭配開燈、陪她散步或摺衣服效果更好。' }
-      ]
+      ],
+      tip: '傍晚光線變暗易引發黃昏症候群，下午三點後全屋開亮燈，安排散步、摺衣服或聽老歌；事前配戴愛心手鍊與到警局捺印指紋。',
+      src: '台灣失智症協會〈失智症的病程〉；衛福部《失智症防治照護政策綱領暨行動方案 3.0》頁 19–20（2025 年失蹤 2,048 件，尋獲率 97.36%）。'
     },
     {
-      id: 3, tag: '情境 ③　三天沒洗了', quote: '「我不要洗澡！」',
+      id: 3, cat: 'bpsd', tag: '照顧實戰 ③　三天沒洗了', qtype: '情境三選一',
+      quote: '「我不要洗澡！」',
       desc: '已經三天沒洗了。一說要洗澡，阿嬤就抓緊衣服、生氣大喊。',
       opts: [
         { k: 'A', cls: 'bad', v: '不及格', say: '「三天沒洗了，今天一定要洗！」', fb: '命令只會換來更強的抗拒，越堅持越像一場拔河。' },
         { k: 'B', cls: 'good', v: '過關', say: '「浴室弄暖了。先洗頭，還是先洗腳？」', fb: '先解決怕冷，再給選擇；不趕、不冷、不暴露，洗不了全身先擦澡也可以。' },
         { k: 'C', cls: 'mid', v: '半對', say: '「好啦，那今天不洗了。」', fb: '先停下來是對的，但不是放棄：換個時間、換個人再試一次。' }
-      ]
+      ],
+      tip: '浴室先暖、熱水先放好、大浴巾包好「洗哪裡開哪裡」；照她原本習慣的時段洗，洗不了全身先擦澡，也可申請長照居家服務協助。',
+      src: 'Sloane PD, et al. Effect of person-centered showering and the towel bath on bathing-associated aggression. J Am Geriatr Soc 2004;52:1795–1804（PMID 15507054，攻擊事件減少 53%／60%）。'
     },
     {
-      id: 4, tag: '情境 ④　今天第 20 遍', quote: '「今天要去哪裡？」',
+      id: 4, cat: 'bpsd', tag: '照顧實戰 ④　今天第 20 遍', qtype: '情境三選一',
+      quote: '「今天要去哪裡？」',
       desc: '你在煮飯，她一直跟在你後面問。這已經是今天第 20 遍。',
       opts: [
         { k: 'A', cls: 'bad', v: '不及格', say: '「我剛剛講過了！你又忘了喔？」', fb: '剛聽到的答案存不進去，她記不得講過，只感覺到你在不耐煩。' },
         { k: 'B', cls: 'good', v: '過關', say: '「你在擔心等一下要去哪，對不對？我寫在白板上了。」', fb: '先回應擔心，再給看得到的答案（白板、大字日曆），比口頭答一百遍有效。' },
         { k: 'C', cls: 'good', v: '也過關', say: '「來，幫我挑這把青菜好不好？」', fb: '這個也過關！給她一件能幫忙的事：手忙了，心就定了。' }
-      ]
+      ],
+      tip: '門口白板寫上「今天行程」、掛大字日曆過一天劃掉一天；需要暫離時先交代並說到做到。若突然連你是誰都認不得且急遽混亂，要先排除譫妄。',
+      src: '台灣失智症協會〈失智症的病程〉；DICE 照護原則（Kales HC, Gitlin LN, Lyketsos CG. BMJ 2015;350:h369, PMID 25731881）。'
     },
     {
-      id: 5, tag: '情境 ⑤　凌晨兩點', quote: '「天亮了，我要出門！」',
+      id: 5, cat: 'bpsd', tag: '照顧實戰 ⑤　凌晨兩點', qtype: '情境三選一',
+      quote: '「天亮了，我要出門！」',
       desc: '凌晨兩點，阿嬤穿好外套、拿著包包。你明天一早還要上班。',
       opts: [
         { k: 'A', cls: 'bad', v: '不及格', say: '「現在半夜兩點！快回去睡！」', fb: '她不覺得是半夜，大聲糾正只讓她覺得被罵，反而更清醒。' },
         { k: 'B', cls: 'good', v: '過關', say: '「外面還很黑，我們先喝杯溫牛奶，坐一下。」', fb: '先順著她、讓她坐下喝溫牛奶；放鬆了常常就想睡了。白天要多曬太陽、少午睡。' },
         { k: 'C', cls: 'bad', v: '最危險', say: '「我拿一顆我的安眠藥給你吃。」', fb: '千萬不要！別人的安眠藥最危險，容易跌倒，白天更昏、晚上更亂。' }
-      ]
+      ],
+      tip: '上午出門曬太陽散步、午睡短一點早一點、傍晚少喝水；床邊放夜燈與便盆椅減少夜間走動。記一週睡眠紀錄回診討論，照顧者也可用喘息服務輪替休息。',
+      src: '台灣失智症協會〈失智症的病程〉；台灣失智激動處置共識（Cheng CM, et al. J Chin Med Assoc 2026;89:187–197, PMID 41527161）。'
     },
     {
-      id: 6, tag: '情境 ⑥　早餐後', quote: '「我又沒病，吃什麼藥！」',
+      id: 6, cat: 'bpsd', tag: '照顧實戰 ⑥　早餐後', qtype: '情境三選一',
+      quote: '「我又沒病，吃什麼藥！」',
       desc: '早餐後，阿嬤把藥盒推得遠遠的。下週還要回診。',
       opts: [
         { k: 'A', cls: 'bad', v: '不及格', say: '「醫生說你失智了，一定要吃！」', fb: '不覺得生病是疾病的一部分，貼標籤讓她更抗拒，下次連看診都不想去。' },
         { k: 'B', cls: 'good', v: '過關', say: '「這是顧腦力的，我也吃我的，我們一起。」', fb: '不強調生病，把吃藥變成一起做的事，固定時間、配一口水果更容易接受。' },
         { k: 'C', cls: 'mid', v: '半對', say: '「好，那先不吃。」', fb: '先停是對的，過 15 分鐘換人、換方式再試；吞藥困難可問醫師貼片或藥水。' }
-      ]
+      ],
+      tip: '回診時把觀察筆記先交給護理師或個管師，不要當面數落長輩；吞嚥困難可詢問醫師貼片（rivastigmine）或內服液劑（memantine）。若持續噁心、腹瀉、頭暈應回診調整、勿自行停藥。',
+      src: '乙醯膽鹼酶抑制劑／memantine 藥品仿單與台灣上市劑型；台灣失智症協會照護指引。'
+    },
+    {
+      id: 7, cat: 'bpsd', tag: '照顧實戰 ⑦　視幻覺應對', qtype: '情境三選一',
+      quote: '「你看！窗簾後面有人在看我！」',
+      desc: '黃昏時阿公指著客廳窗簾陰影一臉驚恐。遇到長輩看到不存在的人或蟲子時，怎麼回應最好？',
+      opts: [
+        { k: 'A', cls: 'bad', v: '不及格', say: '「那裡明明就沒有人，你眼睛花掉了啦！」', fb: '對他來說那個畫面非常真實，直接否定只會讓他覺得不被信任、更加孤立驚慌。' },
+        { k: 'B', cls: 'good', v: '過關', say: '「突然看到有人嚇一跳對不對？我把窗簾拉起來、開亮燈，我們去喝杯熱茶。」', fb: '先肯定驚恐的情緒並給予安全感，同時改善光線與移除陰影反光，再轉移到另一個空間。' },
+        { k: 'C', cls: 'mid', v: '半對', say: '「真的耶，我也看到了！我拿掃把把他趕走！」', fb: '雖然沒有起衝突，但過度附和幻覺有時反而讓長輩更相信有威脅；原則是「接住感受，不爭辯也不附和」。' }
+      ],
+      tip: '先檢查是否為尿道炎、脫水、疼痛或藥物副作用誘發；若視幻覺反覆出現，或合併步態僵硬、白天嗜睡起伏，回診時請提醒醫師評估是否為路易氏體失智（DLB）。',
+      src: 'Alzheimer\'s Association（alz.org〈Hallucinations〉）；路易氏體失智國際共識（McKeith IG, et al. Neurology 2017, PMID 28592453）。'
+    },
+    {
+      id: 8, cat: 'bpsd', tag: '照顧實戰 ⑧　飲食與吞嚥', qtype: '情境三選一',
+      quote: '「你們都沒給我吃飯，我快餓死了！」',
+      desc: '明明半小時前才吃完午飯，阿嬤卻一直喊餓。面對「忘記吃過飯」怎麼處理最適合？',
+      opts: [
+        { k: 'A', cls: 'bad', v: '不及格', say: '「你剛才吃飽，碗都還在桌上，不要再吵了！」', fb: '大腦存不下剛吃飯的記憶，拿空碗反駁只會讓她覺得被冤枉、引發爭吵。' },
+        { k: 'B', cls: 'good', v: '過關', say: '「肚子餓了喔，先吃這小盤水果點心，我再幫你準備。」', fb: '不爭辯、溫和順應，將正餐分裝成少量多餐，或準備低熱量、好咀嚼的點心（大番茄、仙草、水果切塊）並搭配轉移注意力。' },
+        { k: 'C', cls: 'mid', v: '半對', say: '「好啦，我再盛一大碗白飯給你吃。」', fb: '避免衝突方向正確，但反覆吃進過量正餐容易造成體重上升或血糖、血脂波動。' }
+      ],
+      tip: '若出現「含飯不吞」或「喝水易嗆咳」：關掉電視減少分心、選擇軟質均質或方便拿取的「手指食物」，並請復健科／語言治療師評估吞嚥功能及是否需用食物增稠劑。',
+      src: '臺北榮民總醫院〈失智症飲食與吞嚥衛教〉；台灣失智症協會及衛生福利部照護指引。'
+    },
+    {
+      id: 9, cat: 'bpsd', tag: '照顧實戰 ⑨　交通安全', qtype: '情境三選一',
+      quote: '「車鑰匙給我！我開了四十年車！」',
+      desc: '爸爸最近兩次在熟悉的巷口迷路，車身也莫名多了擦傷，卻堅持自己還能開車出門。該怎麼應對？',
+      opts: [
+        { k: 'A', cls: 'bad', v: '不及格', say: '「你失智了不能再開車，鑰匙我直接沒收！」', fb: '突然強硬剝奪掌控感常引發劇烈衝突，甚至導致長輩偷偷找備用鑰匙出門。' },
+        { k: 'B', cls: 'good', v: '過關', say: '「今天外面車多我來載你，下次回診我們也請醫師幫你評估看看。」', fb: '不硬碰硬，先主動提供替代交通（家人接送、敬老卡、計程車／長照交通接送），再請主治醫師在診間提出不宜駕駛之專業建議。' },
+        { k: 'C', cls: 'bad', v: '最危險', say: '「好啦，那你只在附近巷口慢一點開就好。」', fb: '已經迷路與擦傷屬於高風險警訊，即使在熟悉路口也可能因反應變慢、誤踩油門或逆向造成嚴重事故。' }
+      ],
+      tip: '台灣失智症協會引進《失智症與安全駕駛決策輔助手冊（DDDA）》，可協助家屬與患者一步步評估並和平規劃「駕駛退休」；中度以上失智依規定亦需配合監理換照／繳回評估。',
+      src: '台灣失智症協會《失智症與安全駕駛決策輔助手冊（DDDA）》；臺大醫院及 Alzheimer\'s Association（alz.org〈Dementia and Driving〉）。'
+    },
+    {
+      id: 10, cat: 'bpsd', tag: '照顧實戰 ⑩　急症紅燈辨識', qtype: '情境三選一',
+      quote: '「昨天還會聊天，今天突然完全變個人……」',
+      desc: '阿公原本生活尚能自理，但從昨晚到今天突然答非所問、白天叫不醒、晚上又激動亂抓。這最可能是什麼狀況？',
+      opts: [
+        { k: 'A', cls: 'bad', v: '不及格', say: '「失智本來就會退化，先在家多觀察一週看看。」', fb: '失智症通常在數月到數年間緩慢進展；幾小時到幾天內劇烈惡化，絕不能當作正常退化而延誤就醫。' },
+        { k: 'B', cls: 'good', v: '過關', say: '「這很可能是『譫妄』急症，今天立刻帶去醫院檢查！」', fb: '急性發作、注意力渙散、清醒度起伏，常是尿道炎、肺炎、脫水、電解質不平衡、嚴重便秘或新藥引起的「譫妄」，屬醫療急症，找出病因治療後多可改善。' },
+        { k: 'C', cls: 'bad', v: '最危險', say: '「他太激動了，先餵半顆安眠藥讓他睡覺。」', fb: '未查清病因就給鎮靜安眠藥，可能掩蓋嚴重感染並大幅增加跌倒與呼吸抑制風險。' }
+      ],
+      tip: '就醫時帶齊最近吃的所有處方藥與成藥清單，並告訴醫師「確切從哪一天、幾點開始突然變亂」，有助醫療團隊快速抓出感染或藥物誘因。',
+      src: '英國 NICE NG97 失智症照護指引；美國國家高齡研究院（NIA）譫妄與失智辨識；台灣失智症協會〈失智症有幾類〉。'
+    },
+
+    // === 模組二：老化還是警訊？（Q11–Q16）===
+    {
+      id: 11, cat: 'signs', tag: '老化 vs 警訊 ①', qtype: '綠牌老化 / 紅牌警訊',
+      quote: '一時想不起某位老演員的名字，晚上看電視時自己突然想起來。',
+      desc: '請問這比較屬於「一般老化」還是「失智症早期警訊」？',
+      opts: [
+        { k: 'A', cls: 'good', v: '答對了・一般老化', say: '綠牌｜一般老化（經提醒或事後想得起來）', fb: '判斷的一把好尺就是「提醒了想不想得起來」：偶爾忘記名字或約會，事後或經提示能想起，屬於正常老化現象。' },
+        { k: 'B', cls: 'bad', v: '再想想', say: '紅牌｜失智警訊', fb: '失智症的記憶減退是「整件事都忘記」，就算反覆提醒也想不起來，而且頻率高到影響生活。' }
+      ],
+      tip: '若發現長輩忘記的頻率越來越高、剛吃過或剛問過的事完全沒有印象，就值得安排神經內科或記憶門診評估。',
+      src: '社團法人台灣失智症協會〈認識失智症・正常老化與失智症的區別〉（2025/11 更新）。'
+    },
+    {
+      id: 12, cat: 'signs', tag: '老化 vs 警訊 ②', qtype: '綠牌老化 / 紅牌警訊',
+      quote: '同一天去超市買了三次醬油回家，還堅持說家裡沒醬油。',
+      desc: '請問這比較屬於「一般老化」還是「失智症早期警訊」？',
+      opts: [
+        { k: 'A', cls: 'bad', v: '再想想', say: '綠牌｜一般老化', fb: '這已超出偶爾健忘的範圍。完全不記得自己剛買過、重複購買或重複吃藥，是早期失智常見訊號。' },
+        { k: 'B', cls: 'good', v: '答對了・失智警訊', say: '紅牌｜失智警訊（十大警訊①：記憶力減退到影響生活）', fb: '短期記憶受損導致剛做過的事存不進大腦，常出現重複發問、重複購物或重複服藥，建議及早就醫。' }
+      ],
+      tip: '重複吃藥有安全風險，家屬可先協助使用「分格藥盒」或確認每日藥袋餘量。',
+      src: '社團法人台灣失智症協會〈失智症十大警訊〉（2025/11 更新）；衛生福利部國民健康署。'
+    },
+    {
+      id: 13, cat: 'signs', tag: '老化 vs 警訊 ③', qtype: '綠牌老化 / 紅牌警訊',
+      quote: '當了 40 年會計，最近卻連家裡的水電繳費單都常算錯、不知從何下手。',
+      desc: '請問這比較屬於「一般老化」還是「失智症早期警訊」？',
+      opts: [
+        { k: 'A', cls: 'bad', v: '再想想', say: '綠牌｜一般老化', fb: '偶爾算錯一次帳可能發生，但「原本最拿手、做了幾十年的事突然做不好」，是非常重要的警訊。' },
+        { k: 'B', cls: 'good', v: '答對了・失智警訊', say: '紅牌｜失智警訊（十大警訊②③：計畫困難／無法勝任熟悉事務）', fb: '像老司機開錯常走的路、廚師炒不出原本拿手的菜、會計算不好帳單，這類「執行功能退步」往往比單純忘事更需要留意。' }
+      ],
+      tip: '就醫時把「以前最會做、現在突然不會做」的具體例子寫下來帶給醫師，對診斷非常有幫助。',
+      src: '社團法人台灣失智症協會〈失智症十大警訊〉（2025/11 更新）。'
+    },
+    {
+      id: 14, cat: 'signs', tag: '老化 vs 警訊 ④', qtype: '綠牌老化 / 紅牌警訊',
+      quote: '第一次到陌生城市旅行，剛走出火車站時一時找不到飯店方向。',
+      desc: '請問這比較屬於「一般老化」還是「失智症早期警訊」？',
+      opts: [
+        { k: 'A', cls: 'good', v: '答對了・一般老化', say: '綠牌｜一般老化（不熟悉的地方本來就容易迷路）', fb: '在陌生的環境一時找不到方向很常見；真正的警訊是「在住了幾十年的自家附近迷路」或分不清現在是白天還是晚上。' },
+        { k: 'B', cls: 'bad', v: '再想想', say: '紅牌｜失智警訊', fb: '失智症十大警訊④指的是對熟悉的時間與地點感到混淆，例如在每天散步的社區巷口找不到回家的路。' }
+      ],
+      tip: '若曾在熟悉路線走失一次，就應立刻開始準備愛心手鍊、指紋建檔與聯絡卡，不要等第二次。',
+      src: '社團法人台灣失智症協會〈認識失智症・早期症狀〉（2025/11 更新）。'
+    },
+    {
+      id: 15, cat: 'signs', tag: '老化 vs 警訊 ⑤', qtype: '綠牌老化 / 紅牌警訊',
+      quote: '以前最愛找老友打麻將、泡茶聊天，這半年卻整天坐著看電視、怎麼約都不想去。',
+      desc: '請問這比較屬於「一般老化」還是「失智症早期警訊」？',
+      opts: [
+        { k: 'A', cls: 'bad', v: '再想想', say: '綠牌｜一般老化', fb: '偶爾覺得累想休息很正常，但對原本熱愛的社交活動持續半年完全提不起勁、變得被動，常被誤以為只是「變懶」或「老了」。' },
+        { k: 'B', cls: 'good', v: '答對了・失智警訊', say: '紅牌｜失智警訊（十大警訊⑨：從工作或社交活動中退出）', fb: '患者常因跟不上對話或害怕出糗而漸漸退縮；也可能合併老年憂鬱，兩者都值得帶去門診評估。' }
+      ],
+      tip: '不要責怪長輩「都不動」，先陪他做小段散步或參加鄰近的失智據點／長照 C 據點活動，重新建立社交連結。',
+      src: '社團法人台灣失智症協會〈失智症十大警訊〉（2025/11 更新）。'
+    },
+    {
+      id: 16, cat: 'signs', tag: '老化 vs 警訊 ⑥', qtype: '綠牌老化 / 紅牌警訊',
+      quote: '把水果放進衣櫥、遙控器塞進冰箱，找不到時還一直說是家人偷拿。',
+      desc: '請問這比較屬於「一般老化」還是「失智症早期警訊」？',
+      opts: [
+        { k: 'A', cls: 'bad', v: '再想想', say: '綠牌｜一般老化', fb: '一般老化偶爾放錯地方，通常能回想剛剛走過的步驟找回來；把東西放進不合常理的地方且無法回頭尋找，是典型警訊。' },
+        { k: 'B', cls: 'good', v: '答對了・失智警訊', say: '紅牌｜失智警訊（十大警訊⑦：東西擺放錯亂且失去回頭尋找能力）', fb: '因為回想不出自己放過哪裡，大腦為了找一個合理的解釋，常常就會懷疑「有人偷走了」。' }
+      ],
+      tip: '同時留意十大警訊⑧「判斷力變差」（例如接陌生電話就去匯款、買大量成藥），這也是需要幫長輩防詐的重點時期。',
+      src: '社團法人台灣失智症協會〈失智症十大警訊〉（2025/11 更新）；臺大醫院衛教資訊。'
+    },
+
+    // === 模組三：迷思與用藥安全（Q17–Q20）===
+    {
+      id: 17, cat: 'myths', tag: '迷思破解 ①　預防與介入', qtype: '是非題（對／錯）',
+      quote: '「失智症就是正常老化的一部分，得了就只能聽天由命，幾乎沒辦法預防或改善。」',
+      desc: '這句話是對的，還是常見迷思？',
+      opts: [
+        { k: 'A', cls: 'bad', v: '再想想', say: '對，人老了一定會失智，沒什麼能做的', fb: '失智症是大腦的疾病，不是正常老化！而且不論是預防或確診後的照護，都有很多實證方法能幫忙。' },
+        { k: 'B', cls: 'good', v: '答對了・破解迷思', say: '錯，這是迷思！有 14 個可改變危險因子合計約佔 45% 風險', fb: '2024 年《刺胳針》（The Lancet）委員會報告指出，從早年到晚年共有 14 個可改變危險因子（如聽力損失 7%、高 LDL 膽固醇 7%、社交孤立 5%、視力未矯正 2% 等），合計約佔 45%。' }
+      ],
+      tip: '已經確診的家人，配戴助聽器或眼鏡、控制三高、持續與人互動一樣能幫助維持生活功能；照顧者自己也要量血壓、顧聽力、保留運動與朋友！',
+      src: 'Livingston G, et al. Dementia prevention, intervention, and care: 2024 report of the Lancet standing Commission. The Lancet 2024;404:572–628, Table 1（PMID 39096926）。'
+    },
+    {
+      id: 18, cat: 'myths', tag: '迷思破解 ②　抗類澱粉新藥', qtype: '是非題（對／錯）',
+      quote: '「最新的抗類澱粉失智新藥（樂意保／欣智樂）可以把失智治好，所有失智長輩都適合打。」',
+      desc: '針對近年討論度很高的單株抗體新藥，這句話正確嗎？',
+      opts: [
+        { k: 'A', cls: 'bad', v: '再想想', say: '對，只要有錢去打就能治好失智症', fb: '這兩款新藥並非治癒藥物，也不是中重度患者都適用，需經過四道嚴格醫學關卡評估。' },
+        { k: 'B', cls: 'good', v: '答對了・破解迷思', say: '錯，這是迷思！新藥是「延緩退化」而非治癒，且限很早期患者', fb: '臨床試驗顯示樂意保（18 個月）與欣智樂（76 週）約可減緩 27%／29% 的退化（以 CDR-SB 評估），限很早期且證實腦內有類澱粉堆積、MRI 適合者；需定期照 MRI 監測腦水腫（12.6%／24.0%），且台灣目前健保未給付（自費）。' }
+      ],
+      tip: '是否適合新藥需經醫師完成病程分期、類澱粉檢查（正子掃描或腦脊髓液）與腦部 MRI 四道關卡評估，切勿聽信非醫療管道誇大宣傳。',
+      src: 'van Dyck CH, et al. N Engl J Med 2023;388:9–21（PMID 36449413）；Sims JR, et al. JAMA 2023;330:512–527（PMID 37459141）；台灣 2026 年 10 月給付現況。'
+    },
+    {
+      id: 19, cat: 'myths', tag: '用藥安全 ③　路易氏體失智', qtype: '是非題（對／錯）',
+      quote: '「路易氏體失智（DLB）的長輩晚上激動或看到幻影時，請他科開一般抗精神病藥鎮靜就好。」',
+      desc: '這個做法安全嗎？',
+      opts: [
+        { k: 'A', cls: 'bad', v: '高風險・再想想', say: '對，只要能讓他安靜睡著就可以', fb: '非常危險！路易氏體失智患者對抗精神病藥物具有高度敏感性，一般鎮靜或抗精神病藥可能引發嚴重肢體僵硬、意識昏迷等不良反應。' },
+        { k: 'B', cls: 'good', v: '答對了・關鍵安全觀念', say: '錯！路易氏體失智對抗精神病藥特別敏感，看任何科都要先告知', fb: '國際診斷與處置共識強調，路易氏體失智患者對抗精神病藥物極為敏感；無論看急診、內外科或住院，都應主動告知醫師這個診斷。' }
+      ],
+      tip: '建議把長輩的確診診斷名稱（例如「路易氏體失智」）與用藥清單寫在健保卡保護套或手機備忘錄，每次就醫都主動出示。',
+      src: 'McKeith IG, et al. Neurology 2017（PMID 28592453）；Cheng CM, et al. J Chin Med Assoc 2026;89:187–197（PMID 41527161）。'
+    },
+    {
+      id: 20, cat: 'myths', tag: '用藥安全 ④　非藥物第一線', qtype: '是非題（對／錯）',
+      quote: '「遇到失智長輩激動吵鬧，第一線應先依 DICE 找身體不適（疼痛、便秘、感染）與調環境，藥物是最後一張牌。」',
+      desc: '這符合目前的專業臨床建議嗎？',
+      opts: [
+        { k: 'A', cls: 'good', v: '答對了・完全正確', say: '對！先非藥物、先找身體誘因，有安全危險或高度痛苦時才用藥', fb: '許多吵鬧其實是「說不出口的痛、便秘或尿道發炎」。DICE 四步驟（描述→找原因→想辦法→看效果）與台灣 2026 年專家共識都將非藥物列為第一線，必要時才採最低有效劑量並定期檢討。' },
+        { k: 'B', cls: 'bad', v: '再想想', say: '錯，直接吃藥壓下來比較快', fb: '跳過「找原因」直接用藥，不僅無法解決疼痛或環境誘因，還可能增加跌倒、嗜睡與認知惡化風險。' }
+      ],
+      tip: 'DICE 想辦法時記得「一次只改一件事」（例如先調亮燈光，或先換說話方式），觀察一週有沒有變少，再決定下一步。',
+      src: 'DICE 原則（Kales HC, et al. J Am Geriatr Soc 2014;62:762–769, PMID 24635665）；台灣失智激動專家共識（Cheng CM, et al. J Chin Med Assoc 2026, PMID 41527161）。'
+    },
+
+    // === 模組四：台灣長照資源與權益（Q21–Q24）===
+    {
+      id: 21, cat: 'ltc', tag: '長照與權益 ①　長照四包錢', qtype: '台灣資源單選',
+      quote: '申請「喘息服務」讓照顧者休息，會不會扣掉長輩「居家照顧／日照」的額度？',
+      desc: '很多家屬怕花掉長輩的照顧時數而不敢申請喘息，實際規定是哪一項？',
+      opts: [
+        { k: 'A', cls: 'bad', v: '不及格', say: '會，兩邊共用同一包錢，用喘息就會少掉居家服務', fb: '這是常見誤解！兩者分屬不同給付包，不會互相扣抵。' },
+        { k: 'B', cls: 'good', v: '過關', say: '不會！喘息服務是獨立的第四包錢，與照顧及專業服務分開計算、不互相流用', fb: '以長照第 2–6 級為例，喘息服務每年有 32,340 元獨立額度（一般戶自付 16%）；2025/9/1 起居家喘息在安全前提下也可陪同外出。' },
+        { k: 'C', cls: 'bad', v: '不及格', say: '只有低收入戶才能申請，一般家庭不能用', fb: '一般戶、中低收入戶與低收入戶皆可申請，只是部分負擔比率不同（照顧專業與喘息分別為 16%／5%／0%）。' }
+      ],
+      tip: '2026/1/1 起失智症申請長照不再限制 50 歲以上（全齡失智且失能者皆可申請）；手機或市話直接撥打 1966 即可由照管專員到府評估。',
+      src: '《長期照顧服務申請及給付辦法》附表二、附表五；衛福部 2025/6/19 修正公告；行政院長期照顧推動小組第 26 次委員會議資料（2026/10/5）。'
+    },
+    {
+      id: 22, cat: 'ltc', tag: '長照與權益 ②　防走失準備', qtype: '台灣資源單選',
+      quote: '為預防失智長輩走失，家屬在「出事前」最實用、官方最建議先做好哪一組準備？',
+      desc: '根據衛福部行動方案與警政實務經驗，哪一項最能縮短協尋時間？',
+      opts: [
+        { k: 'A', cls: 'bad', v: '不及格', say: '把大門從外面反鎖，完全不讓長輩出門', fb: '硬鎖門容易引發長輩被關住的恐慌，反而更想爬窗、撞門而受傷。' },
+        { k: 'B', cls: 'good', v: '過關', say: '配戴愛心手鍊、到警察局自願捺印指紋建檔，並在外套縫聯絡資訊與留近期清晰照', fb: '警察局自願捺印指紋 1996 年開辦迄今已累計 71,287 份；搭配愛心手鍊與近照，2025 年全台失蹤協尋 2,048 件，尋獲率達 97.36%。' },
+        { k: 'C', cls: 'mid', v: '半對', say: '等哪天真的走失了，再請警察調路口監視器就好', fb: '事後調監視器雖是方法，但遠不如事前做好指紋建檔與愛心手鍊能快速辨識身分。' }
+      ],
+      tip: '門口可加裝開門鈴或感應提醒，常穿的外套口袋固定放入聯絡小卡，也可評估輔具租賃或智慧科技輔具補助（2026/7/1 起第二組輔具每 3 年最高 60,000 元）。',
+      src: '衛福部《失智症防治照護政策綱領暨行動方案 3.0》頁 19–20；台灣失智症協會。'
+    },
+    {
+      id: 23, cat: 'ltc', tag: '長照與權益 ③　財務與法律', qtype: '台灣資源單選',
+      quote: '長輩剛確診輕度失智、目前意識還清楚，想趁早指定未來信任的家人管理財產與照顧自己，最適合先辦哪一項？',
+      desc: '趁本人意思能力尚健全時，台灣民法提供哪一項預先安排機制？',
+      opts: [
+        { k: 'A', cls: 'bad', v: '不及格', say: '等長輩完全認不得人了，再由家人私下寫切結書就好', fb: '家屬私下切結不具法定代理或對抗第三人的效力，反而容易衍生爭議或無法攔阻金融詐騙。' },
+        { k: 'B', cls: 'good', v: '過關', say: '趁本人清楚時簽訂「意定監護契約」並經公證人公證；另可評估銀行安養信託與聯徵註記', fb: '依民法第 1113 條之 2（2019 年增訂），本人意思能力健全時可與受任人約定未來受監護宣告時之監護人，經公證人公證即具法律效力；搭配安養信託與聯徵當事人註記更能防詐。' },
+        { k: 'C', cls: 'mid', v: '半對', say: '現在立刻向法院聲請「監護宣告」，馬上停止長輩所有行為能力', fb: '「監護宣告」適用於已完全無法為意思表示的中重度患者；若為輕度失智、辨識力顯著不足且有簽約或受騙風險，可向法院聲請「輔助宣告」。' }
+      ],
+      tip: '本人清楚時也可一併安排「預立醫療照護諮商（ACP）」簽署預立醫療決定（2024/7 起健保有條件給付、2025/5 放寬對象）。法務部官網備有「意定監護契約參考範本」。',
+      src: '民法親屬編第四章第三節（民法第 1113 條之 2，2019/6/19 公布）；法務部意定監護專區；行政院長期照顧推動小組第 26 次委員會議資料（2026/10/5）。'
+    },
+    {
+      id: 24, cat: 'ltc', tag: '長照與權益 ④　照顧者支持', qtype: '台灣資源單選',
+      quote: '照顧壓力大到快撐不住，但心想「去上家照課程或找支持資源只是浪費時間」，哪一項符合醫學實證？',
+      desc: '照顧者自己也需要被照顧，臨床研究怎麼說？',
+      opts: [
+        { k: 'A', cls: 'bad', v: '不及格', say: '照顧壓力只能靠家人硬撐，支持課程對情緒沒有幫助', fb: '硬撐容易導致照顧者憂鬱與身體耗竭，對自己和長輩都不安全。' },
+        { k: 'B', cls: 'good', v: '過關', say: '研究證實接受結構化照顧者支持方案能顯著降低憂鬱與焦慮、提升生活品質', fb: 'REACH II 多中心隨機試驗追蹤 6 個月顯示，接受支持方案組的照顧者臨床憂鬱比例為 12.6%（一般照顧組 22.7%）；START 8 次因應策略課程也能顯著降低焦慮與憂鬱。' },
+        { k: 'C', cls: 'bad', v: '不及格', say: '要等到照顧者自己病倒了，才能撥打家庭照顧者關懷專線', fb: '不需要等到撐不住！只要覺得累、想問照顧技巧或情緒抒發，隨時都可以撥打 0800-507-272。' }
+      ],
+      tip: '2025 年失智症關懷專線（0800-474-580）與家庭照顧者關懷專線（0800-507-272）合計服務 21,515 人次；台北各區也設有家庭照顧者支持共融據點，歡迎善用。',
+      src: 'REACH II（Belle SH, et al. Ann Intern Med 2006;145:727–738, PMID 17116917）；START（Livingston G, et al. BMJ 2013;347:f6276, PMID 24162942）。'
     }
   ];
 
   // Optional Cloudflare Workers live poll endpoint via ?poll=https://...
   const params = new URLSearchParams(location.search);
   const POLL_API = (params.get('poll') || window.POLL_API || '').replace(/\/$/, '');
-  const answers = JSON.parse(localStorage.getItem('fd2026-quiz') || '{}');
-  let cur = Math.max(1, Math.min(6, parseInt(params.get('q') || (location.hash.match(/\d+/) || [1])[0], 10) || 1));
+  const STORE_KEY = 'fd2026-quiz-v2';
+
+  function loadAnswers() {
+    let data = {};
+    try {
+      const v2 = localStorage.getItem(STORE_KEY);
+      if (v2) {
+        data = JSON.parse(v2) || {};
+      } else {
+        const v1 = localStorage.getItem('fd2026-quiz');
+        if (v1) {
+          data = JSON.parse(v1) || {};
+          localStorage.setItem(STORE_KEY, JSON.stringify(data));
+        }
+      }
+    } catch (e) {}
+    return data;
+  }
+
+  const answers = loadAnswers();
   const pollStats = {};
+  const showAllSet = new Set();
+
+  function getQById(id) { return QS.find(q => q.id === id); }
+  function isGoodAnswer(q, choice) {
+    if (!choice) return false;
+    const o = q.opts.find(z => z.k === choice);
+    return !!(o && o.cls === 'good');
+  }
+
+  // Resolve initial ?q= or #q or ?cat=
+  const reqQ = parseInt(params.get('q') || (location.hash.match(/\d+/) || [0])[0], 10) || 0;
+  const reqCat = params.get('cat');
+  let activeCat = 'bpsd';
+  let reviewOnly = false;
+  let curId = 1;
+
+  if (reqQ >= 1 && reqQ <= QS.length) {
+    const target = getQById(reqQ);
+    if (target) {
+      curId = target.id;
+      activeCat = (reqCat && CATS.some(c => c.id === reqCat)) ? reqCat : target.cat;
+    }
+  } else if (reqCat && CATS.some(c => c.id === reqCat)) {
+    activeCat = reqCat;
+    const first = activeCat === 'all' ? QS[0] : QS.find(q => q.cat === activeCat);
+    if (first) curId = first.id;
+  }
 
   function save() {
-    try { localStorage.setItem('fd2026-quiz', JSON.stringify(answers)); } catch (e) {}
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(answers)); } catch (e) {}
   }
 
   async function submitVote(qid, choice) {
@@ -180,23 +565,98 @@
     } catch (e) {}
   }
 
-  function render() {
-    const tabs = document.getElementById('tabs');
-    tabs.innerHTML = QS.map(q => {
-      const cls = ['tab', q.id === cur ? 'on' : '', answers[q.id] ? 'done' : ''].filter(Boolean).join(' ');
-      return `<button type="button" class="${cls}" data-qid="${q.id}">情境 ${q.id}${answers[q.id] ? ' ✓' : ''}</button>`;
-    }).join('');
-    tabs.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => { cur = +b.dataset.qid; render(); }));
+  function getFilteredList() {
+    let list = activeCat === 'all' ? QS : QS.filter(q => q.cat === activeCat);
+    if (reviewOnly) {
+      list = list.filter(q => answers[q.id] && !isGoodAnswer(q, answers[q.id]));
+    }
+    return list;
+  }
 
-    const q = QS[cur - 1];
+  function renderProgress() {
+    const doneTotal = QS.filter(q => !!answers[q.id]).length;
+    const goodTotal = QS.filter(q => isGoodAnswer(q, answers[q.id])).length;
+    const pct = Math.round((doneTotal / QS.length) * 100);
+    document.getElementById('prog-text').textContent = `作答進度：${doneTotal} / ${QS.length} 題（${pct}%）`;
+    document.getElementById('score-text').textContent = `過關／答對：${goodTotal} 題`;
+    document.getElementById('prog-fill').style.width = pct + '%';
+  }
+
+  function render() {
+    renderProgress();
+
+    // Category bar
+    const needReviewCount = QS.filter(q => answers[q.id] && !isGoodAnswer(q, answers[q.id])).length;
+    const catBar = document.getElementById('cat-bar');
+    catBar.innerHTML = CATS.map(c => {
+      const count = c.id === 'all' ? QS.length : QS.filter(q => q.cat === c.id).length;
+      const cls = ['cat-btn', activeCat === c.id && !reviewOnly ? 'on' : ''].filter(Boolean).join(' ');
+      return `<button type="button" class="${cls}" data-cat="${c.id}">${c.label} (${count})</button>`;
+    }).join('') + `<button type="button" class="cat-btn review-btn ${reviewOnly ? 'on' : ''}" id="btn-review-only">只看未答對／待複習 (${needReviewCount})</button>`;
+
+    catBar.querySelectorAll('[data-cat]').forEach(b => b.addEventListener('click', () => {
+      activeCat = b.dataset.cat;
+      reviewOnly = false;
+      const list = getFilteredList();
+      if (list.length && !list.some(q => q.id === curId)) curId = list[0].id;
+      render();
+    }));
+
+    document.getElementById('btn-review-only').addEventListener('click', () => {
+      reviewOnly = !reviewOnly;
+      if (reviewOnly) activeCat = 'all';
+      const list = getFilteredList();
+      if (list.length && !list.some(q => q.id === curId)) curId = list[0].id;
+      render();
+    });
+
+    const list = getFilteredList();
+    const tabs = document.getElementById('tabs');
+
+    if (!list.length) {
+      tabs.innerHTML = '';
+      document.getElementById('qbox').innerHTML = `
+        <section class="card">
+          <div class="empty-box">
+            <p>${reviewOnly ? '目前沒有「未答對／待複習」的題目！太棒了，已答題目全數過關。' : '這個分類目前沒有題目。'}</p>
+            <button type="button" class="btn pri" id="btn-exit-review">回到全部題目</button>
+          </div>
+        </section>`;
+      document.getElementById('btn-exit-review')?.addEventListener('click', () => {
+        reviewOnly = false;
+        activeCat = 'all';
+        curId = 1;
+        render();
+      });
+      return;
+    }
+
+    if (!list.some(q => q.id === curId)) curId = list[0].id;
+    const idxInList = list.findIndex(q => q.id === curId);
+    const q = list[idxInList];
+
+    // Question pills
+    tabs.innerHTML = list.map(item => {
+      const ans = answers[item.id];
+      const stateCls = ans ? (isGoodAnswer(item, ans) ? 'good' : 'warn') : '';
+      const cls = ['pill', stateCls, item.id === q.id ? 'on' : ''].filter(Boolean).join(' ');
+      const mark = ans ? (isGoodAnswer(item, ans) ? ' ✓' : ' !') : '';
+      return `<button type="button" class="${cls}" data-qid="${item.id}">Q${item.id}${mark}</button>`;
+    }).join('');
+    tabs.querySelectorAll('.pill').forEach(b => b.addEventListener('click', () => {
+      curId = +b.dataset.qid;
+      render();
+    }));
+
     const picked = answers[q.id];
     const st = pollStats[q.id];
-    const totalVotes = st ? (st.A || 0) + (st.B || 0) + (st.C || 0) : 0;
+    const totalVotes = st ? q.opts.reduce((acc, o) => acc + (st[o.k] || 0), 0) : 0;
+    const revealAll = showAllSet.has(q.id);
 
     const optsHtml = q.opts.map(o => {
       const isPicked = picked === o.k;
       const pct = totalVotes ? Math.round(((st[o.k] || 0) / totalVotes) * 100) : 0;
-      const cls = ['opt', o.cls, isPicked ? 'picked' : '', totalVotes ? 'has-poll' : ''].filter(Boolean).join(' ');
+      const cls = ['opt', o.cls, isPicked ? 'picked' : '', revealAll ? 'show-all' : '', totalVotes ? 'has-poll' : ''].filter(Boolean).join(' ');
       return `<button type="button" class="${cls}" data-k="${o.k}">
         <span class="ltr">${o.k}</span>
         <span>
@@ -208,29 +668,52 @@
       </button>`;
     }).join('');
 
-    const doneCount = Object.keys(answers).length;
-    const goodCount = QS.filter(x => {
-      const a = answers[x.id];
-      const o = x.opts.find(z => z.k === a);
-      return o && o.cls === 'good';
-    }).length;
-
-    const sumHtml = doneCount === QS.length ? `
-      <div class="summary">
-        <h3>已完成全部 6 題！（答出過關接法：${goodCount} / 6 題）</h3>
-        <p style="margin:0;font-size:17px">請記住最重要的一句話：<strong>她會忘記你說的話，但記得你給的感覺。先接心情，再處理事情。</strong></p>
+    const afterHtml = picked ? `
+      <div class="reveal-row">
+        <button type="button" class="btn-sm ${revealAll ? 'on' : ''}" id="btn-toggle-all">
+          ${revealAll ? '收合其他選項解析' : '查看全部選項解析（對照學習）'}
+        </button>
+      </div>
+      <div class="tip-box"><strong>實用小提醒：</strong>${q.tip}</div>
+      <div class="src-box">
+        <strong>📚 專業出處：</strong>${q.src}<br>
+        <button type="button" class="src-link" id="btn-jump-refs">查看底部完整專業文獻清單 ↓</button>
       </div>` : '';
 
+    // Category / All completion summary
+    const catPool = activeCat === 'all' ? QS : QS.filter(x => x.cat === activeCat);
+    const catDone = catPool.filter(x => !!answers[x.id]).length;
+    const catGood = catPool.filter(x => isGoodAnswer(x, answers[x.id])).length;
+    const catName = (CATS.find(c => c.id === activeCat) || {}).label || '本單元';
+    const sumHtml = (!reviewOnly && catDone === catPool.length) ? `
+      <div class="summary">
+        <h3>已完成「${catName}」全部 ${catPool.length} 題！（過關／答對：${catGood} / ${catPool.length} 題）</h3>
+        <p>請記住核心一句話：<strong>她會忘記你說的話，但記得你給的感覺。先接心情，再處理事情。</strong></p>
+      </div>` : '';
+
+    const isLastInList = idxInList === list.length - 1;
+    const catOrder = ['bpsd', 'signs', 'myths', 'ltc'];
+    const curCatPos = catOrder.indexOf(activeCat);
+    const nextCatId = (!reviewOnly && curCatPos >= 0 && curCatPos < catOrder.length - 1) ? catOrder[curCatPos + 1] : null;
+    const nextCatLabel = nextCatId ? (CATS.find(c => c.id === nextCatId) || {}).label : '';
+    const nextLabel = isLastInList
+      ? (nextCatId ? `前往「${nextCatLabel}」 ▶` : '回到本類第 1 題')
+      : '下一題 ▶';
+
     document.getElementById('qbox').innerHTML = `
-      <section class="card">
-        <span class="qtag">${q.tag}</span>
+      <section class="card" id="q${q.id}">
+        <div class="qmeta">
+          <span class="qtag">${q.tag}</span>
+          <span class="qtype">${q.qtype}</span>
+        </div>
         <h2 class="qquote">${q.quote}</h2>
         <p class="qdesc">${q.desc}</p>
         <div class="opts">${optsHtml}</div>
+        ${afterHtml}
         ${sumHtml}
         <div class="navrow">
-          <button type="button" class="btn" id="prevQ" ${cur === 1 ? 'disabled style="opacity:.4"' : ''}>◀ 上一題</button>
-          <button type="button" class="btn pri" id="nextQ">${cur < 6 ? '下一題 ▶' : '再看第 1 題'}</button>
+          <button type="button" class="btn" id="prevQ" ${idxInList === 0 ? 'disabled' : ''}>◀ 上一題</button>
+          <button type="button" class="btn pri" id="nextQ">${nextLabel}</button>
         </div>
       </section>`;
 
@@ -240,29 +723,61 @@
       render();
       submitVote(q.id, b.dataset.k);
     }));
-    document.getElementById('prevQ')?.addEventListener('click', () => { if (cur > 1) { cur--; render(); } });
-    document.getElementById('nextQ')?.addEventListener('click', () => { cur = cur < 6 ? cur + 1 : 1; render(); });
+
+    document.getElementById('btn-toggle-all')?.addEventListener('click', () => {
+      if (showAllSet.has(q.id)) showAllSet.delete(q.id);
+      else showAllSet.add(q.id);
+      render();
+    });
+
+    document.getElementById('btn-jump-refs')?.addEventListener('click', () => {
+      const det = document.getElementById('refs-details');
+      if (det) {
+        det.open = true;
+        det.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+
+    document.getElementById('prevQ')?.addEventListener('click', () => {
+      if (idxInList > 0) { curId = list[idxInList - 1].id; render(); }
+    });
+
+    document.getElementById('nextQ')?.addEventListener('click', () => {
+      if (!isLastInList) {
+        curId = list[idxInList + 1].id;
+      } else if (nextCatId) {
+        activeCat = nextCatId;
+        const nextList = getFilteredList();
+        if (nextList.length) curId = nextList[0].id;
+      } else {
+        curId = list[0].id;
+      }
+      render();
+    });
   }
 
-  // Self-check
+  // Self-check (5 items aligned with slide 55)
   const chks = [...document.querySelectorAll('#chklist input')];
   const chkmsg = document.getElementById('chkmsg');
   chks.forEach(c => c.addEventListener('change', () => {
     c.closest('.chk').classList.toggle('on', c.checked);
     const n = chks.filter(x => x.checked).length;
     chkmsg.classList.toggle('red', n >= 2);
-    if (n === 0) chkmsg.textContent = '目前未勾選；若之後感到疲憊，隨時可以使用喘息與家照資源。';
+    if (n === 0) chkmsg.textContent = '目前未勾選；若之後感到疲憊，隨時可以使用喘息服務（第 2–6 級每年 32,340 元獨立額度）與家照資源。';
     else if (n === 1) chkmsg.textContent = '已亮起 1 顆黃燈：照顧很辛苦，建議撥打 1966 了解「喘息服務」，給自己留一點休息時間。';
-    else chkmsg.textContent = `已亮起 ${n} 顆紅燈！您真的需要喘口氣：請撥打 1966 申請喘息服務，或撥 0800-507-272 家庭照顧者關懷專線。`;
+    else chkmsg.textContent = `已亮起 ${n} 顆紅燈！您真的需要找人幫忙：請撥打 0800-507-272 家庭照顧者關懷專線，或撥 1966 申請喘息服務！`;
   }));
 
   document.getElementById('btn-reset')?.addEventListener('click', () => {
     Object.keys(answers).forEach(k => delete answers[k]);
+    showAllSet.clear();
     save();
     chks.forEach(c => { c.checked = false; c.closest('.chk').classList.remove('on'); });
     chkmsg.classList.remove('red');
-    chkmsg.textContent = '勾選上方項目，看看我們為您準備的資源建議。';
-    cur = 1;
+    chkmsg.textContent = '勾選上方項目，看看我們為您準備的資源建議（長照第 2–6 級每年有 32,340 元喘息服務額度）。';
+    reviewOnly = false;
+    activeCat = 'bpsd';
+    curId = 1;
     render();
   });
 
