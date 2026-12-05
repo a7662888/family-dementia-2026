@@ -121,13 +121,59 @@
       const v = box.querySelector('video');
       if (!v) return;
       if (!v.paused) v.pause();
+      try { v.currentTime = 0; } catch (e) {}
       delete box.dataset.stopTarget;
+      box.dataset.stage = 'idle';
       const hookBtn = box.querySelector('[data-vact="hook"]');
       if (hookBtn) {
         hookBtn.classList.remove('is-paused');
         hookBtn.textContent = '▶ 情境提問';
       }
     });
+  }
+
+  function playHook(box) {
+    if (!box) return;
+    const v = box.querySelector('video');
+    const hookBtn = box.querySelector('[data-vact="hook"]');
+    const pauseAt = parseFloat(box.dataset.pauseAt || '14');
+    if (!v) return;
+    try { v.currentTime = 0; } catch (e) {}
+    box.dataset.stopTarget = String(pauseAt);
+    box.dataset.stage = 'hook';
+    if (hookBtn) {
+      hookBtn.classList.remove('is-paused');
+      hookBtn.textContent = '⏸ 情境提問中…';
+    }
+    const pr = v.play();
+    if (pr && typeof pr.catch === 'function') {
+      pr.catch(() => {
+        delete box.dataset.stopTarget;
+        box.dataset.stage = 'idle';
+        if (hookBtn) {
+          hookBtn.classList.remove('is-paused');
+          hookBtn.textContent = '▶ 情境提問';
+        }
+      });
+    }
+  }
+
+  function playFull(box) {
+    if (!box) return;
+    const v = box.querySelector('video');
+    const hookBtn = box.querySelector('[data-vact="hook"]');
+    if (!v) return;
+    delete box.dataset.stopTarget;
+    box.dataset.stage = 'full';
+    if (hookBtn) {
+      hookBtn.classList.remove('is-paused');
+      hookBtn.textContent = '⏸ 完整解答中…';
+    }
+    if (v.ended) {
+      try { v.currentTime = 0; } catch (e) {}
+    }
+    const pr = v.play();
+    if (pr && typeof pr.catch === 'function') pr.catch(() => {});
   }
 
   /* ---------- number count-up animation ---------- */
@@ -163,6 +209,10 @@
     slides.forEach((s, n) => s.classList.toggle('is-active', n === idx));
     const cur = slides[idx];
     animateNumbers(cur);
+    if (!showAll) {
+      const vidBox = cur.querySelector('.k-scene-video');
+      if (vidBox) playHook(vidBox);
+    }
     if (document.body.classList.contains('k-reflow')) {
       window.scrollTo(0, 0);
       floorSlide(cur);
@@ -293,7 +343,7 @@
     syncLabel();
   });
 
-  /* --- 情境直式短片控制：情境提問（不破梗暫停）／完整解說／重播 --- */
+  /* --- 情境直式短片控制：進頁自動播提問／再按一下續播完整解答／重播 --- */
   document.querySelectorAll('.k-scene-video').forEach(box => {
     const v = box.querySelector('video');
     const hookBtn = box.querySelector('[data-vact="hook"]');
@@ -301,53 +351,89 @@
     const resetBtn = box.querySelector('[data-vact="reset"]');
     const pauseAt = parseFloat(box.dataset.pauseAt || '14');
     if (!v) return;
+    box.dataset.stage = box.dataset.stage || 'idle';
 
     v.addEventListener('timeupdate', () => {
       const target = parseFloat(box.dataset.stopTarget || '');
       if (!isNaN(target) && v.currentTime >= target) {
-        v.pause();
         delete box.dataset.stopTarget;
+        box.dataset.stage = 'paused_at_hook';
+        v.pause();
         if (hookBtn) {
           hookBtn.classList.add('is-paused');
-          hookBtn.textContent = '⏸ 已停在提問點';
+          hookBtn.textContent = '▶ 繼續完整解答';
+        }
+      }
+    });
+
+    v.addEventListener('play', () => {
+      if (box.dataset.stage === 'paused_at_hook') {
+        delete box.dataset.stopTarget;
+        box.dataset.stage = 'full';
+        if (hookBtn) {
+          hookBtn.classList.remove('is-paused');
+          hookBtn.textContent = '⏸ 完整解答中…';
+        }
+      }
+    });
+
+    v.addEventListener('pause', () => {
+      if (v.ended) return;
+      const st = box.dataset.stage;
+      if (st === 'hook' && v.currentTime < pauseAt - 0.15) {
+        if (hookBtn) {
+          hookBtn.classList.remove('is-paused');
+          hookBtn.textContent = '▶ 繼續情境提問';
+        }
+      } else if (st === 'full') {
+        if (hookBtn) {
+          hookBtn.classList.remove('is-paused');
+          hookBtn.textContent = '▶ 繼續完整解答';
         }
       }
     });
 
     v.addEventListener('ended', () => {
       delete box.dataset.stopTarget;
+      box.dataset.stage = 'idle';
       if (hookBtn) {
         hookBtn.classList.remove('is-paused');
-        hookBtn.textContent = '▶ 情境提問';
+        hookBtn.textContent = '▶ 重看情境提問';
       }
     });
 
     hookBtn?.addEventListener('click', () => {
-      hookBtn.classList.remove('is-paused');
-      hookBtn.textContent = '▶ 情境提問';
-      if (v.currentTime >= pauseAt - 0.3 || v.ended) v.currentTime = 0;
-      box.dataset.stopTarget = String(pauseAt);
-      v.play().catch(() => {});
+      const st = box.dataset.stage;
+      if (st === 'paused_at_hook') {
+        playFull(box);
+      } else if (st === 'hook' || st === 'full') {
+        if (!v.paused) {
+          v.pause();
+        } else {
+          if (hookBtn) {
+            hookBtn.classList.remove('is-paused');
+            hookBtn.textContent = st === 'hook' ? '⏸ 情境提問中…' : '⏸ 完整解答中…';
+          }
+          v.play().catch(() => {});
+        }
+      } else {
+        playHook(box);
+      }
     });
 
     fullBtn?.addEventListener('click', () => {
-      delete box.dataset.stopTarget;
-      if (hookBtn) {
-        hookBtn.classList.remove('is-paused');
-        hookBtn.textContent = '▶ 情境提問';
-      }
-      if (v.ended) v.currentTime = 0;
-      v.play().catch(() => {});
+      playFull(box);
     });
 
     resetBtn?.addEventListener('click', () => {
       delete box.dataset.stopTarget;
+      box.dataset.stage = 'idle';
       if (hookBtn) {
         hookBtn.classList.remove('is-paused');
         hookBtn.textContent = '▶ 情境提問';
       }
       v.pause();
-      v.currentTime = 0;
+      try { v.currentTime = 0; } catch (e) {}
     });
   });
 

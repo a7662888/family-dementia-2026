@@ -590,17 +590,18 @@ body.k-all .k-slide *{animation:none!important;transition:none!important;stroke-
 
 /* p58 講者介紹與線上版 QR Code */
 .k-bio-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:36px;flex:1 1 auto;min-height:0;align-items:stretch}
-.k-bio-card{border-radius:22px;padding:34px 36px;background:var(--navy-wash);display:flex;flex-direction:column;justify-content:space-between;gap:20px}
-.k-bio-top{display:flex;align-items:center;gap:26px}
-.k-bio-avatar{width:170px;height:170px;border-radius:50%;object-fit:cover;object-position:top center;border:6px solid #FFFFFF;background:#FFFFFF;flex:0 0 auto;box-shadow:0 8px 24px rgba(36,71,110,.15)}
-.k-bio-top h3{margin:0 0 8px;font-family:"Noto Serif TC",serif;font-size:48px;font-weight:900;color:var(--navy)}
-.k-bio-role{margin:0;font-size:28px;line-height:1.45;font-weight:700;color:var(--ink-2)}
-.k-bio-desc{margin:0;font-size:30px;line-height:1.5;color:var(--ink)}
-.k-bio-contact{display:flex;flex-direction:column;gap:14px}
-.k-bio-item{background:#FFFFFF;border-radius:16px;padding:18px 22px;border-left:8px solid var(--terra)}
-.k-bio-lab{display:block;font-size:21px;font-weight:800;color:var(--muted);margin-bottom:4px}
-.k-bio-val{margin:0;font-size:34px;font-weight:900;color:var(--terra)}
-.k-bio-val2{margin:0;font-size:26px;font-weight:800;color:var(--navy)}
+.k-bio-card{border-radius:22px;padding:28px 32px;background:var(--navy-wash);display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.k-bio-top{display:flex;align-items:center;gap:24px}
+.k-bio-avatar{width:152px;height:152px;border-radius:50%;object-fit:cover;object-position:top center;border:6px solid #FFFFFF;background:#FFFFFF;flex:0 0 auto;box-shadow:0 8px 24px rgba(36,71,110,.15)}
+.k-bio-top h3{margin:0 0 6px;font-family:"Noto Serif TC",serif;font-size:46px;font-weight:900;color:var(--navy)}
+.k-bio-en{display:block;font-family:"Noto Sans TC",sans-serif;font-size:26px;font-weight:800;color:var(--terra);margin-top:2px;letter-spacing:0}
+.k-bio-role{margin:0;font-size:25px;line-height:1.4;font-weight:800;color:var(--ink-2)}
+.k-bio-cv{margin:0;padding:0 0 0 24px;display:flex;flex-direction:column;gap:10px;font-size:23px;line-height:1.38;font-weight:700;color:var(--ink)}
+.k-bio-contact{display:flex;flex-direction:column;gap:12px}
+.k-bio-item{background:#FFFFFF;border-radius:16px;padding:15px 20px;border-left:8px solid var(--terra)}
+.k-bio-lab{display:block;font-size:20px;font-weight:800;color:var(--muted);margin-bottom:2px}
+.k-bio-val{margin:0;font-size:32px;font-weight:900;color:var(--terra)}
+.k-bio-val2{margin:0;font-size:25px;font-weight:800;color:var(--navy)}
 .k-qr-card{border-radius:22px;padding:28px 30px;background:var(--butter-wash);border:3px solid var(--butter);
   display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}
 .k-qr-big{width:440px;height:440px;background:#FFFFFF;padding:14px;border-radius:18px;border:2px solid var(--line);object-fit:contain}
@@ -613,5 +614,6 @@ body.k-reflow .k-bio-grid{grid-template-columns:1fr;gap:20px}
 body.k-reflow .k-bio-top{flex-direction:column;text-align:center}
 body.k-reflow .k-qr-big{width:300px;height:300px}
 body.k-reflow .k-bio-val{font-size:26px}
+body.k-reflow .k-bio-cv{font-size:22px;padding-left:20px}
 body.k-reflow .k-opt-tools{flex-wrap:wrap}
 body.k-reflow .k-ov-bar{flex-wrap:wrap;gap:10px}
